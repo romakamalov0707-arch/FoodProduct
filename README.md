@@ -43,3 +43,14 @@
 - `public/` — магазин, `public/admin/` — админ-панель, `public/uploads/` — фото товаров
 - `database/food_products.sql` — структура и данные базы
 - `.env.example` — образец настроек подключения
+
+## Размещение на Vercel
+Vercel не видит базу на вашем компьютере, поэтому база должна быть в облаке (например, Neon):
+1. Vercel → проект → **Storage** → **Create Database** → **Neon** (Postgres) → подключить к проекту.
+   Vercel сам добавит переменную `DATABASE_URL`.
+2. Загрузите в облачную базу `database/food_products.sql`
+   (Neon → SQL Editor, или `psql "<DATABASE_URL>" -f database/food_products.sql`).
+3. Vercel → **Settings → Environment Variables**: добавьте `SESSION_SECRET` (любая длинная случайная строка).
+4. **Deployments → Redeploy**.
+
+На Vercel нельзя сохранять загруженные файлы: фото товаров там добавляются только ссылкой.

@@ -13,7 +13,10 @@ types.setTypeParser(1114, (v) => v);
 types.setTypeParser(1700, (v) => parseFloat(v));
 types.setTypeParser(20, (v) => parseInt(v, 10));
 
-const pool = new Pool();
+// В облаке (Vercel + Neon) подключение задаётся одной строкой DATABASE_URL, локально — переменными PG* из .env
+const pool = process.env.DATABASE_URL
+  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } })
+  : new Pool();
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -211,7 +214,12 @@ app.post('/api/upload', express.raw({ type: 'image/*', limit: '8mb' }), wrap(asy
   if (!Buffer.isBuffer(req.body) || !req.body.length) throw httpError(400, 'Файл пустой');
   await fs.promises.mkdir(UPLOAD_DIR, { recursive: true });
   const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.${ext}`;
-  await fs.promises.writeFile(path.join(UPLOAD_DIR, name), req.body);
+  try {
+    await fs.promises.writeFile(path.join(UPLOAD_DIR, name), req.body);
+  } catch (e) {
+    if (['EROFS', 'EACCES', 'EPERM'].includes(e.code)) throw httpError(400, 'На этом хостинге нельзя сохранять файлы — вставьте ссылку на фото');
+    throw e;
+  }
   res.status(201).json({ url: `/uploads/${name}` });
 }));
 
@@ -589,15 +597,19 @@ async function migrate() {
   await pool.query('ALTER TABLE products ADD COLUMN IF NOT EXISTS image_url VARCHAR(500)');
 }
 
+const ready = migrate().catch((e) => {
+  console.error('Не удалось подключиться к PostgreSQL:', PG_CONNECT_MESSAGES[e.code] || e.message);
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, async () => {
   console.log(`Магазин:      http://localhost:${PORT}`);
   console.log(`Админ-панель: http://localhost:${PORT}/admin`);
+  await ready;
   try {
-    await migrate();
     const r = await pool.query('SELECT current_database() AS db');
-    console.log(`PostgreSQL подключен: база "${r.rows[0].db}" (порт ${process.env.PGPORT})`);
-  } catch (e) {
-    console.error('Не удалось подключиться к PostgreSQL:', PG_CONNECT_MESSAGES[e.code] || e.message);
-  }
+    console.log(`PostgreSQL подключен: база "${r.rows[0].db}"`);
+  } catch { /* ошибка уже выведена выше */ }
 });
+
+module.exports = app;
