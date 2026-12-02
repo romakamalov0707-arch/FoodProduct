@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Product — продукты с доставкой</title>
+  <link rel="stylesheet" href="store.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="/">🥕 <b>Food Product</b></a>
+      <input class="search" id="search" type="search" placeholder="Найти продукт…">
+      <button class="ghost" id="trackBtn">📦 Мой заказ</button>
+      <button class="cart-btn" id="cartBtn">🛒 Корзина <span class="count" id="cartCount" hidden>0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Свежие продукты к вашему столу</h1>
+      <p>Молочка, мясо, выпечка, овощи и фрукты от проверенных казахстанских поставщиков.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="filters">
+      <div class="chips" id="chips"></div>
+      <select id="sort">
+        <option value="popular">Сначала популярные</option>
+        <option value="price_asc">Сначала дешёвые</option>
+        <option value="price_desc">Сначала дорогие</option>
+        <option value="name">По названию</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"><p class="muted">Загрузка…</p></div>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© Food Product</span>
+    <a href="/admin/">Вход для сотрудников</a>
+  </footer>
+
+  <div class="drawer-back" id="drawerBack" hidden></div>
+  <aside class="drawer" id="drawer" hidden></aside>
+
+  <div class="modal-back" id="modalBack" hidden><div class="modal" id="modal"></div></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="emoji.js"></script>
+  <script src="store.js"></script>
+</body>
+</html>

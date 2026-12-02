@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Product — админ-панель</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" hidden>
+    <div class="brand"><span class="logo">🥕</span> Food Product</div>
+    <nav id="nav">
+      <a href="#/" data-route="">📊 Главная</a>
+      <a href="#/orders" data-route="orders">🧾 Заказы</a>
+      <a href="#/reports" data-route="reports">📈 Отчёты</a>
+      <a href="#/products" data-route="products">🛒 Продукты</a>
+      <a href="#/categories" data-route="categories">📂 Категории</a>
+      <a href="#/customers" data-route="customers">👥 Клиенты</a>
+      <a href="#/payments" data-route="payments">💳 Платежи</a>
+      <a href="#/suppliers" data-route="suppliers">🚚 Поставщики</a>
+      <a href="#/employees" data-route="employees">🧑‍💼 Сотрудники</a>
+      <a href="#/users" data-route="users">🔑 Пользователи</a>
+      <a href="/" target="_blank">🛍️ Открыть магазин</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="db-status" id="dbStatus">Подключение…</div>
+      <div class="user-box"><span id="userName"></span><button class="small" id="logout">Выйти</button></div>
+    </div>
+  </aside>
+
+  <main id="app"></main>
+
+  <div class="modal-back" id="modalBack" hidden>
+    <div class="modal" id="modal"></div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../emoji.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
